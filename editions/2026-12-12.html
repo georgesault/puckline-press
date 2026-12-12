@@ -2602,7 +2602,7 @@ function linescore(rail, p){
   // Goals only: each team's shots total already sits under its name.
   var t = rail.linescore.totals || {};
   return "<table class='ls'><thead><tr><th></th>" + head + '<th>T</th></tr></thead><tbody>' +
-    row(p.away + ' goals', 'away', t.away) + row(p.home + ' goals', 'home', t.home) +
+    row(esc(p.away), 'away', t.away) + row(esc(p.home), 'home', t.home) +
     '</tbody></table>';
 }
 
