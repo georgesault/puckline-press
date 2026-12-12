@@ -2560,10 +2560,16 @@ function status(g){
 }
 
 // situationCode: away goalie, away skaters, home skaters, home goalie.
+// A pulled goalie's extra attacker counts as a skater in the code, but it
+// isn't a power play: compare skaters with the extra attacker taken off.
+function skaters(code){
+  return {away: +code[1] - (+code[0] === 0 ? 1 : 0),
+          home: +code[2] - (+code[3] === 0 ? 1 : 0)};
+}
 function strengthOf(code, team, p){
   if(!code || code.length !== 4) return {};
-  var away = team === p.away;
-  var mine = +code[away ? 1 : 2], theirs = +code[away ? 2 : 1];
+  var away = team === p.away, sk = skaters(code);
+  var mine = away ? sk.away : sk.home, theirs = away ? sk.home : sk.away;
   var theirGoalie = +code[away ? 3 : 0];
   return {pp: mine > theirs, sh: mine < theirs, en: theirGoalie === 0};
 }
@@ -2575,7 +2581,7 @@ function badges(pbp, p){
   var code = s.situationCode ||
     (pbp.plays && pbp.plays.length ? pbp.plays[pbp.plays.length - 1].situationCode : '');
   if(!code || code.length !== 4) return out;
-  var ag = +code[0], as = +code[1], hs = +code[2], hg = +code[3];
+  var ag = +code[0], hg = +code[3], sk = skaters(code), as = sk.away, hs = sk.home;
   var left = s.timeRemaining ? ' ' + s.timeRemaining : '';
   var ot3 = pbp.periodDescriptor && pbp.periodDescriptor.periodType === 'OT';
   if(as > hs) out[p.away].push(as - hs >= 2 && hs === 3 ? '5-on-3' + left : 'Power play' + left);
