@@ -10,7 +10,7 @@
 :root{
   --navy:#0E1B2C;--navy-2:#182A42;--red:#C8102E;--ice:#F4F7FA;--gold:#E0B04F;
   --bg:#EEF2F6;--card:#FFFFFF;--soft:#F5F8FB;--ink:#0E1B2C;--muted:#5B6B7F;
-  --line:#DDE4EC;--accent:#C8102E;--link:#1F4FA3;--win:#0F7B45;--trip-next:#E9F0F7;
+  --line:#DDE4EC;--accent:#C8102E;--link:#1F4FA3;--win:#0F7B45;--fill:#C8102E;--win-fill:#0F7B45;--gold-ink:#8A6210;--gold-num:#B07A14;--trip-next:#E9F0F7;
   --chip-top:#FFFFFF;--chip-bot:#E4EBF3;--chip-line:#C3CFDD;
   --shadow:0 1px 2px rgba(14,27,44,.06),0 8px 24px rgba(14,27,44,.06);
   --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
@@ -21,13 +21,13 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#08111D;--card:#101B2A;--soft:#0C1624;--ink:#E6EDF5;--muted:#8C9BB0;
-  --line:#22324A;--accent:#F0506B;--link:#8DB2F5;--win:#4CC38A;--trip-next:#18293F;
+  --line:#22324A;--accent:#F0506B;--link:#8DB2F5;--win:#4CC38A;--fill:#CB2A47;--win-fill:#1D8050;--gold-ink:#E0B04F;--gold-num:#E0B04F;--trip-next:#18293F;
   --chip-top:#243852;--chip-bot:#172739;--chip-line:#39527A;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.25);
   --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#008300;--s7:#9085e9;--s8:#e66767;}}
 :root[data-theme="dark"]{
   --bg:#08111D;--card:#101B2A;--soft:#0C1624;--ink:#E6EDF5;--muted:#8C9BB0;
-  --line:#22324A;--accent:#F0506B;--link:#8DB2F5;--win:#4CC38A;--trip-next:#18293F;
+  --line:#22324A;--accent:#F0506B;--link:#8DB2F5;--win:#4CC38A;--fill:#CB2A47;--win-fill:#1D8050;--gold-ink:#E0B04F;--gold-num:#E0B04F;--trip-next:#18293F;
   --chip-top:#243852;--chip-bot:#172739;--chip-line:#39527A;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.25);
   --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#008300;--s7:#9085e9;--s8:#e66767;}
@@ -174,7 +174,7 @@ a{color:var(--link)}
 .seg:hover{border-color:var(--accent);transform:translateY(-1px)}
 .seg .count{font:700 11px var(--text);background:var(--soft);color:var(--muted);
   border:1px solid var(--line);border-radius:999px;padding:2px 7px;letter-spacing:0}
-.seg.active{background:var(--accent);border-color:var(--accent);color:#fff;
+.seg.active{background:var(--fill);border-color:var(--fill);color:#fff;
   box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
 .seg.active .count{background:rgba(255,255,255,.22);border-color:transparent;color:#fff}
 .seg-picks{color:var(--ink)}
@@ -506,6 +506,25 @@ a.quiet{display:flex;color:inherit;text-decoration:none;cursor:default}
 .good-bet{color:var(--win);font-weight:700}
 .bad-bet{color:var(--accent);font-weight:700}
 
+/* ---- Schedules: the switch between its three pages ------------------ */
+.sub-switch{display:flex;flex-wrap:wrap;gap:4px;width:fit-content;max-width:100%;margin:0 0 20px;
+  padding:4px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.sub-switch button{font:700 16px/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);background:none;border:0;border-radius:9px;min-height:44px;padding:8px 18px;
+  cursor:pointer}
+.sub-switch button:hover{color:var(--ink)}
+.sub-switch button[aria-current]{background:var(--fill);color:#fff}
+@media (max-width:600px){
+  .sub-switch{display:grid;grid-template-columns:1fr 1.35fr 1fr;width:100%}
+  .sub-switch button{font-size:14px;letter-spacing:.02em;padding:6px 4px}
+}
+
+/* ---- recaps: each goal links to its video on NHL.com ----------------- */
+a.goal-vid{color:inherit;text-decoration:none;display:block}
+a.goal-vid::after{content:"\25B6\FE0E";display:inline-block;margin-left:8px;color:var(--link);
+  font-size:.75em;vertical-align:.1em}
+a.goal-vid:hover{color:var(--link);text-decoration:underline}
+
 /* ---- strength of schedule ------------------------------------------- */
 .sos-intro{color:var(--muted)}
 .sos-card{background:var(--card);border:1px solid var(--line);border-radius:16px;
@@ -518,7 +537,7 @@ a.quiet{display:flex;color:inherit;text-decoration:none;cursor:default}
 .sos-mode button{font:700 15px var(--text);border:0;background:none;color:var(--muted);
   padding:10px 18px;border-radius:9px;cursor:pointer}
 .sos-mode button:hover{color:var(--ink)}
-.sos-mode button.on{background:var(--accent);color:#fff;box-shadow:none}
+.sos-mode button.on{background:var(--fill);color:#fff;box-shadow:none}
 .sos-clear{font:600 13px var(--text);border:0;background:none;
   color:var(--muted);padding:6px 12px;border-radius:8px;cursor:pointer}
 .sos-clear:hover{color:var(--ink)}
@@ -597,7 +616,7 @@ a.quiet{display:flex;color:inherit;text-decoration:none;cursor:default}
   background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
 .pr-card.pr-top{border-left:4px solid var(--gold)}
 .pr-rank{font:800 44px/1 var(--display);color:var(--ink);text-align:center;padding-top:4px}
-.pr-top .pr-rank{color:var(--gold)}
+.pr-top .pr-rank{color:var(--gold-num)}
 .pr-move{display:block;margin-top:6px;font:700 14px/1 var(--display);letter-spacing:.02em}
 .pr-move.up{color:var(--win)}.pr-move.down{color:var(--accent)}
 .pr-move.same{color:var(--muted)}
@@ -665,7 +684,7 @@ h3.nw-head{margin:8px 0 0;padding:0;border:0;font:700 22px/1.15 var(--display);
   padding:9px 16px;border-radius:10px;border:2px solid var(--line);background:var(--soft);
   color:var(--ink);cursor:pointer}
 .nf-kind:hover{border-color:var(--ink)}
-.nf-kind.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.nf-kind.on{background:var(--fill);border-color:var(--fill);color:#fff}
 .ar-kind{background:color-mix(in srgb,var(--gold) 22%,var(--card));color:var(--ink);
   border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
 .ar-card{border-left:4px solid var(--gold)}
@@ -679,7 +698,7 @@ h3.ar-head{font-size:26px}
 .col-card>p:first-child{font-size:18px;line-height:1.65}
 .col-card>p:last-child{margin-bottom:0}
 .pv-by{margin:14px 0 0;font:700 14px var(--display);letter-spacing:.1em;
-  text-transform:uppercase;color:var(--gold)}
+  text-transform:uppercase;color:var(--gold-ink)}
 @media (max-width:600px){.col-card{padding:16px 18px}
   .col-card>p:first-child{font-size:17px}}
 .ar-more{margin-top:10px}
@@ -708,7 +727,7 @@ h3.ar-head{font-size:26px}
 .trip-when{font:700 20px var(--display);text-transform:uppercase}
 .trip-when small{font:600 13px var(--text);text-transform:none;color:var(--muted);margin-left:8px}
 .trip-tag{font:700 11px var(--display);letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;
-  border-radius:6px;background:var(--accent);color:#fff;margin-left:8px;vertical-align:middle}
+  border-radius:6px;background:var(--fill);color:#fff;margin-left:8px;vertical-align:middle}
 .trip-side{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .trip-sos{font:700 15px var(--display);padding:4px 10px;border-radius:8px;border:1px solid var(--line)}
 .trip-sos.easy{color:var(--win);border-color:color-mix(in srgb,var(--win) 50%,var(--line))}
@@ -720,7 +739,7 @@ h3.ar-head{font-size:26px}
 .stop .tl img{width:28px;height:28px;display:block}
 .stop small{color:var(--muted);font-weight:500}
 .stop .res{font:700 13px var(--display);padding:1px 6px;border-radius:5px;color:#fff}
-.res.w{background:var(--win)}.res.l{background:var(--accent)}.res.otl{background:#B7791F}
+.res.w{background:var(--win-fill)}.res.l{background:var(--fill)}.res.otl{background:#96610F}
 @media (max-width:640px){.trip{grid-template-columns:1fr}.trip-side{justify-content:flex-start}}
 /* an article on its own page */
 .art-page{max-width:820px;padding-top:28px;padding-bottom:56px}
@@ -750,7 +769,7 @@ h1.art-title{margin:10px 0 0;font:700 clamp(32px,5vw,52px)/1.05 var(--display);
 .rec-list small{color:var(--muted)}
 .res-win,.res-loss,.res-void,.res-ungraded{font:700 12px var(--display);padding:2px 8px;
   border-radius:5px;letter-spacing:.06em}
-.res-win{background:var(--win);color:#fff}.res-loss{background:var(--accent);color:#fff}
+.res-win{background:var(--win-fill);color:#fff}.res-loss{background:var(--fill);color:#fff}
 .res-void,.res-ungraded{background:var(--soft);border:1px solid var(--line)}
 /* injury report */
 .ij-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
@@ -765,7 +784,7 @@ h1.art-title{margin:10px 0 0;font:700 clamp(32px,5vw,52px)/1.05 var(--display);
 .ij-card li a,.ij-card li em{font-size:12px;color:var(--link);text-decoration:none;font-style:normal}
 .ij-none{color:var(--muted);font-size:14px}
 .ij-st{justify-self:start;font:700 11px var(--display);letter-spacing:.08em;text-transform:uppercase;
-  padding:2px 7px;border-radius:5px;background:var(--accent);color:#fff}
+  padding:2px 7px;border-radius:5px;background:var(--fill);color:#fff}
 .ij-day-to-day,.ij-questionable,.ij-game-time-decision{background:color-mix(in srgb,var(--gold) 30%,var(--card));
   color:var(--ink);border:1px solid var(--gold)}
 /* team pages */
@@ -1105,7 +1124,7 @@ img[src*="/WSH_"]{transform:scale(0.937) translate(0.0%,0.1%)}
   color:var(--muted);vertical-align:1px}
 .tt-wl{display:inline-block;min-width:22px;margin:0 2px;padding:1px 4px;border-radius:5px;
   text-align:center;font:700 12px var(--text);color:#fff}
-.tt-wl.w{background:var(--win)}.tt-wl.l{background:var(--accent)}.tt-wl.otl{background:#B7791F}
+.tt-wl.w{background:var(--win-fill)}.tt-wl.l{background:var(--fill)}.tt-wl.otl{background:#96610F}
 @media (max-width:600px){
   .tt{padding:4px 12px 8px}
   .tt-row{grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:4px 8px;font-size:13px}
@@ -1169,6 +1188,7 @@ a.card:hover{border-color:var(--link)}
     gap:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
     margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
   .js body.has-tab :is(.segs,.chips.active)::-webkit-scrollbar{display:none}
+  .js body.has-tab .segs{width:auto}  /* runs to the screen's edge, like the row under it */
   .js body.has-tab .seg{flex:0 0 auto;font-size:15px;padding:9px 13px;scroll-snap-align:start}
   .js body.has-tab .seg-picks .crown{font-size:16px}
   .js body.has-tab .chips.active{margin-top:8px}
@@ -1193,13 +1213,6 @@ a.card:hover{border-color:var(--link)}
   .fm-score .sb-goals{font-size:1.25em}
   .fm-score .sb-end{grid-column:2;grid-row:1 / span 2;align-self:center}
 }
-/* Logos on the navy front page: a light disc so the dark ones (TBL, PIT,
-   VAN, DAL…) don't disappear. Only with light-mode logos (the <picture>
-   switches to the light-on-dark set with the system's dark mode). */
-@media (prefers-color-scheme:light){
-  .featured .sb-logo img{background:rgba(255,255,255,.92);border-radius:50%;padding:2px;
-    box-sizing:border-box}}
-
 /* ---- News: older days fold to one button ---------------------------- */
 .nw-group.folded .nw-list{display:none}
 .nw-more{font:700 15px var(--display);letter-spacing:.06em;text-transform:uppercase;
@@ -1323,6 +1336,46 @@ a.card:hover{border-color:var(--link)}
   border-left:3px solid var(--win)}
 .nw-upd.fix{background:color-mix(in srgb,var(--accent) 8%,var(--card));border-left-color:var(--accent)}
 .nw-upd a{color:var(--link);font-weight:600;text-decoration:none;white-space:nowrap}
+
+/* ---- phones and tablets: easier to tap, nothing too small to read ----- */
+@media (max-width:860px){
+  .brand{min-height:44px}
+  .tl-x{width:44px;height:44px;margin-right:-10px}
+  .hl-go{min-height:44px}
+  .hl-more{min-height:44px}
+  .fm-all{min-height:44px;margin:4px 0 -10px}
+  .foot-x a{min-height:44px}
+  .foot-links{line-height:2.2}
+  summary{padding:13px 0}details{padding-block:4px}details[open]{padding-bottom:16px}
+  .ar-more{padding-block:0}
+  .sos-mode button,.sos-clear,.sos-chip{min-height:44px}
+  .sched-x{min-width:44px;min-height:44px;margin-right:-12px}
+  .tp-toggle{min-height:44px}
+  .rc-more{min-height:44px}
+  .nw-src{padding:10px 0;margin:0 0 -8px}
+  a.goal-vid{margin:-7px 0;padding:10px 0}
+  .card .x,.lab small,.tt-tag{font-size:11px}
+  .grid th{font-size:11px}
+}
+/* A night off's schedule sits on the navy front page: no card colors behind it
+   (they hid the times on phones in light mode). */
+.off-night .tscroll,.off-night .tscroll :is(td,th):first-child{background:none}
+.off-night tbody tr:hover td{background:none}
+@media (max-width:600px){
+  .tt .nobr{white-space:normal}  /* "(tomorrow)" ran off the screen */
+  .tt-k{font-size:11px;letter-spacing:.02em}
+  .fm-score .sb-end{font-size:11px}
+  .seg-picks{gap:5px;padding-inline:4px}
+  .card{padding-inline:3px}
+  .card .l{font-size:14px;letter-spacing:0}
+  .card .l.long{font-size:13px}
+  .card .l.xlong{font-size:12.5px;white-space:normal;line-height:1.05}
+}
+@media (max-width:380px){
+  .segs .seg{font-size:16px;letter-spacing:.02em}
+  .card .l{font-size:13px}.card .l.long{font-size:11.5px}.card .l.xlong{font-size:11px}
+}
+.rg-num{white-space:nowrap}
 </style><script>// Puckline Press: tabs, section switch, sortable tables, team logos.
 document.documentElement.classList.add('js');
 
@@ -1345,16 +1398,20 @@ function show(key){
   lastInGroup[group] = key;
   document.querySelectorAll('section.tab').forEach(function(s){
     s.classList.toggle('active', s === section);});
+  // A page opened from another's switch (Road Trips) lights that one's button.
+  var button = section.dataset.parent || key;
   document.querySelectorAll('.chip').forEach(function(c){
-    c.setAttribute('aria-selected', c.dataset.tab === key);});
+    c.setAttribute('aria-selected', c.dataset.tab === button);});
   document.querySelectorAll('.seg').forEach(function(s){
     s.classList.toggle('active', s.dataset.group === group);});
   document.querySelectorAll('.chips').forEach(function(r){
     r.classList.toggle('active', r.dataset.group === group);});
   document.body.classList.add('has-tab');
   balanceChips();
-  var chip = document.querySelector(".chip[data-tab='" + key + "']");
-  if(chip && chip.scrollIntoView) chip.scrollIntoView({block:'nearest', inline:'nearest'});
+  var chip = document.querySelector(".chip[data-tab='" + button + "']");
+  // On phones both button rows swipe sideways: bring the open one into view.
+  [document.querySelector('.seg.active'), chip].forEach(function(b){
+    if(b && b.scrollIntoView) b.scrollIntoView({block:'nearest', inline:'center'}); });
   return true;
 }
 
@@ -1372,18 +1429,9 @@ function go(key, jump){
   else if(window.scrollY > top) window.scrollTo({top: top, behavior: 'smooth'});
 }
 
-// The featured games: tomorrow night's while that section is open (if the
-// page has them), else tonight's.
-function frontFor(g){
-  var tmrw = document.querySelector('.tmrw-front'); if(!tmrw) return;
-  var on = g != null && String(g) === tmrw.dataset.group;
-  tmrw.hidden = !on;
-  document.querySelectorAll('.hero-front:not(.tmrw-front)').forEach(function(f){
-    f.hidden = on; });
-}
-
 // A section button opens its first page (its first sub button), e.g. The
-// Rundown opens Standings. A section with no sub buttons opens its one page.
+// Rundown opens Standings. A section with no sub buttons (Power Rankings)
+// opens its one page.
 function openGroup(g, jump){
   var chip = document.querySelector(".chips[data-group='" + g + "'] .chip");
   var page = chip ? null : document.querySelector("section.tab[data-group='" + g + "']");
@@ -1406,17 +1454,11 @@ function hideStalePending(){
 }
 document.addEventListener('DOMContentLoaded', hideStalePending);
 
-// The wordmark: back to the front page (nothing open, no #page, the top).
+// The wordmark: a fresh copy of the front page (no #page, from the top).
 function goHome(){
-  document.querySelectorAll('section.tab').forEach(function(s){ s.classList.remove('active'); });
-  document.querySelectorAll('.seg').forEach(function(s){ s.classList.remove('active'); });
-  document.querySelectorAll('.chips').forEach(function(r){ r.classList.remove('active'); });
-  document.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-selected', false); });
-  document.body.classList.remove('has-tab');
-  frontFor(null);
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   history.replaceState(null, '', location.pathname + location.search);
-  window.scrollTo(0, 0);
-  fitNews();
+  location.reload();
 }
 
 // Front page: Latest News runs as long as the blocks beside it, no longer.
@@ -1555,7 +1597,8 @@ document.addEventListener('DOMContentLoaded', function(){
   document.querySelectorAll('[data-go]').forEach(function(b){
     b.addEventListener('click', function(){ go(b.dataset.go, true); });
   });
-  document.querySelectorAll('.site-header .brand').forEach(function(b){
+  // Other pages' wordmarks (a game's own page) are plain links home.
+  document.querySelectorAll(".site-header .brand[href='#']").forEach(function(b){
     b.addEventListener('click', function(e){ e.preventDefault(); goHome(); });
   });
   fitNews();
@@ -2500,7 +2543,7 @@ function scoreboard(p, g, pbp, rail){
       return "<span class='lv-badge'>" + esc(x) + '</span>'; }).join('');
     var href = "href='#team-" + esc(team) + "'";
     return "<div class='sh-team " + where + ' ' + cls + "'><a class='tm-link' " + href +
-      '>' + logo(team, 72).replace("class='tl'", "class='tl big'") + '</a>' +
+      '>' + logo(team, 72).replace("class='tl'", "class='tl big'").replace('_light.svg', '_dark.svg') + '</a>' +
       "<div class='sh-name'><a class='tm-link mh-city' " + href + '>' +
       esc(p.names[team]) + "</a><span class='sh-shots'>" + (t.sog == null ? 0 : t.sog) +
       ' shots</span>' + (marks ? "<span class='lv-badges'>" + marks + '</span>' : '') +
@@ -2921,7 +2964,7 @@ document.addEventListener('DOMContentLoaded', function(){
 The Saturday edition: every game, standings, news and Puckline's picks</a></p>
 <section class="tab active" id="game-2026020521"><div class='live' data-live='{&quot;id&quot;:2026020521,&quot;start&quot;:&quot;2026-12-13T00:00:00+00:00&quot;,&quot;away&quot;:&quot;FLA&quot;,&quot;home&quot;:&quot;DET&quot;,&quot;names&quot;:{&quot;FLA&quot;:&quot;Florida Panthers&quot;,&quot;DET&quot;:&quot;Detroit Red Wings&quot;},&quot;odds&quot;:[{&quot;side&quot;:&quot;FLA&quot;,&quot;market&quot;:&quot;+1.5&quot;,&quot;price&quot;:-650},{&quot;side&quot;:&quot;DET&quot;,&quot;market&quot;:&quot;+1.5&quot;,&quot;price&quot;:-150},{&quot;side&quot;:&quot;FLA&quot;,&quot;market&quot;:&quot;ML&quot;,&quot;price&quot;:-210},{&quot;side&quot;:&quot;DET&quot;,&quot;market&quot;:&quot;ML&quot;,&quot;price&quot;:172},{&quot;side&quot;:&quot;FLA&quot;,&quot;market&quot;:&quot;-1.5&quot;,&quot;price&quot;:122},{&quot;side&quot;:&quot;DET&quot;,&quot;market&quot;:&quot;-1.5&quot;,&quot;price&quot;:410}],&quot;picks&quot;:[]}'><div class='live-head' hidden></div><div class='live-btns' role='tablist' hidden><button class='live-btn on' data-pane='preview'>Preview</button><button class='live-btn' data-pane='pbp'>Play-by-play</button><button class='live-btn' data-pane='stats'>In-game stats</button></div><div class='live-pane' data-pane='preview'><h2 class="sr-only">FLA @ DET · 7:00 PM ET</h2>
 
-<div class='matchup-hero'><div class='mh-team away'><a class='tm-link' href='#team-FLA'><picture class='tl big'><source media='(prefers-color-scheme: dark)' srcset='https://assets.nhle.com/logos/nhl/svg/FLA_dark.svg'><img src='https://assets.nhle.com/logos/nhl/svg/FLA_light.svg' alt='FLA' width='84' height='84'></picture></a><div class='mh-name'><a class='tm-link mh-city' href='#team-FLA'>Florida Panthers</a><span class='mh-abbr'>FLA</span><span class='mh-rec'>19-10-3 · 41 PTS</span><span class='mh-ml'>ML -210</span></div></div><div class='mh-mid'><span class='mh-at'>@</span><span class='mh-time'>7:00 PM ET</span><span class='mh-venue'>Sat Dec 12 · Little Caesars Arena</span><div class='mh-odds'><span>FLA -210</span><span class='mh-sep'>ML</span><span>DET +172</span></div></div><div class='mh-team home'><a class='tm-link' href='#team-DET'><picture class='tl big'><source media='(prefers-color-scheme: dark)' srcset='https://assets.nhle.com/logos/nhl/svg/DET_dark.svg'><img src='https://assets.nhle.com/logos/nhl/svg/DET_light.svg' alt='DET' width='84' height='84'></picture></a><div class='mh-name'><a class='tm-link mh-city' href='#team-DET'>Detroit Red Wings</a><span class='mh-abbr'>DET</span><span class='mh-rec'>10-17-4 · 24 PTS</span><span class='mh-ml'>ML +172</span></div></div></div>
+<div class='matchup-hero'><div class='mh-team away'><a class='tm-link' href='#team-FLA'><picture class='tl big'><source media='(prefers-color-scheme: dark)' srcset='https://assets.nhle.com/logos/nhl/svg/FLA_dark.svg'><img src='https://assets.nhle.com/logos/nhl/svg/FLA_dark.svg' alt='FLA' width='84' height='84'></picture></a><div class='mh-name'><a class='tm-link mh-city' href='#team-FLA'>Florida Panthers</a><span class='mh-abbr'>FLA</span><span class='mh-rec'>19-10-3 · 41 PTS</span><span class='mh-ml'>ML -210</span></div></div><div class='mh-mid'><span class='mh-at'>@</span><span class='mh-time'>7:00 PM ET</span><span class='mh-venue'>Sat Dec 12 · Little Caesars Arena</span><div class='mh-odds'><span>FLA -210</span><span class='mh-sep'>ML</span><span>DET +172</span></div></div><div class='mh-team home'><a class='tm-link' href='#team-DET'><picture class='tl big'><source media='(prefers-color-scheme: dark)' srcset='https://assets.nhle.com/logos/nhl/svg/DET_dark.svg'><img src='https://assets.nhle.com/logos/nhl/svg/DET_dark.svg' alt='DET' width='84' height='84'></picture></a><div class='mh-name'><a class='tm-link mh-city' href='#team-DET'>Detroit Red Wings</a><span class='mh-abbr'>DET</span><span class='mh-rec'>10-17-4 · 24 PTS</span><span class='mh-ml'>ML +172</span></div></div></div>
 
 <h3>Puckline Preview</h3>
 <div class="col-card">
@@ -3175,7 +3218,8 @@ The Saturday edition: every game, standings, news and Puckline's picks</a></p>
 <p class="art-back"><a href="../">Read today's Puckline Press &rarr;</a></p></main>
 <footer class="site-footer"><div class="wrap"><p>For entertainment and information
 only. No guarantees, just Puckline's best read.</p>
-<p class="rg">21+ · Bet responsibly · Gambling problem? Call 1-800-GAMBLER</p>
+<p class="rg">21+ · Bet responsibly · Gambling problem? Call
+<span class='rg-num'>1-800-GAMBLER</span></p>
 <p class="foot-x"><a href="https://x.com/pucklineprince" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Follow @pucklineprince on X</span></a></p>
 <p class="fine">Team names and logos are trademarks of the NHL and its teams.
 Puckline Press is independent and isn't affiliated with the NHL or any
