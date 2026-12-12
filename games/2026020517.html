@@ -2582,10 +2582,11 @@ function badges(pbp, p){
     (pbp.plays && pbp.plays.length ? pbp.plays[pbp.plays.length - 1].situationCode : '');
   if(!code || code.length !== 4) return out;
   var ag = +code[0], hg = +code[3], sk = skaters(code), as = sk.away, hs = sk.home;
-  var left = s.timeRemaining ? ' ' + s.timeRemaining : '';
+  var left = s.timeRemaining ? ' · ' + s.timeRemaining : '';
   var ot3 = pbp.periodDescriptor && pbp.periodDescriptor.periodType === 'OT';
-  if(as > hs) out[p.away].push(as - hs >= 2 && hs === 3 ? '5-on-3' + left : 'Power play' + left);
-  if(hs > as) out[p.home].push(hs - as >= 2 && as === 3 ? '5-on-3' + left : 'Power play' + left);
+  // The advantage, e.g. "Power play 5-on-4 · 1:20" (5-on-3, 4-on-3, ...).
+  if(as > hs) out[p.away].push('Power play ' + as + '-on-' + hs + left);
+  if(hs > as) out[p.home].push('Power play ' + hs + '-on-' + as + left);
   if(as === 4 && hs === 4 && !ot3) out[p.away].push('4-on-4'), out[p.home].push('4-on-4');
   if(ag === 0) out[p.away].push('Empty net');
   if(hg === 0) out[p.home].push('Empty net');
