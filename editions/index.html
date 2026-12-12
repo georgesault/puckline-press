@@ -828,8 +828,8 @@ h1.art-title{margin:10px 0 0;font:700 clamp(32px,5vw,52px)/1.05 var(--display);
 .lv-status{display:inline-flex;align-items:center;gap:8px;font:700 20px var(--display);
   text-transform:uppercase;letter-spacing:.1em;padding:4px 14px;border-radius:999px;
   background:var(--tile2)}
-.lv-status.live{background:var(--fill)}
-.lv-status.final{background:var(--fill)}
+.lv-status.live,.lv-status.final{background:var(--fill);color:var(--fillt)}
+.lv-status.live .lv-dot{background:var(--fillt)}
 .lv-status.int{background:var(--tile2);color:var(--sa)}
 .lv-dot{width:8px;height:8px;border-radius:50%;background:var(--st);animation:lvpulse 1.6s infinite}
 @keyframes lvpulse{50%{opacity:.25}}
@@ -844,11 +844,17 @@ table.ls th,table.ls td{padding:2px 7px;text-align:center;border:0;background:no
   color:inherit;white-space:nowrap}
 table.ls th{color:var(--sm);font-weight:600}
 table.ls td:first-child{text-align:left;color:var(--sm)}
-table.ls tr:nth-child(2) td{border-bottom:1px solid var(--sline)}
 .lv-tv,.lv-odds{font-size:12px;color:var(--sm);margin-top:4px}
 .lv-tv span,.lv-odds>span:first-child{font:700 11px var(--display);letter-spacing:.1em;
   text-transform:uppercase;color:var(--sa2);margin-right:6px}
 .lv-odds .odds.pos{color:var(--win)}.lv-odds .odds.neg{color:var(--accent)}
+.lv-odds{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;
+  column-gap:28px;row-gap:4px;font-size:13px}
+.lv-odds>span:first-child{margin-right:0}
+.lv-grp{display:inline-flex;align-items:baseline;gap:16px;white-space:nowrap}
+.lv-grp .mh-sep{font:600 11px var(--text);letter-spacing:.12em;color:var(--sm)}
+.lv-side b{font-weight:700;color:var(--st);margin-right:2px}
+@media (max-width:600px){.lv-odds>span:first-child{flex-basis:100%;text-align:center}}
 .lv-tracker{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);
   border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
 .lv-tracker h4{margin:0 0 6px;font:700 15px var(--display);letter-spacing:.1em;
