@@ -300,7 +300,11 @@ td .tl img{width:28px;height:28px;display:block}
   align-items:center;margin-top:4px;padding:8px 14px;border-radius:12px;
   background:var(--tile2);border:1px solid var(--sline);
   font:600 15px var(--display);text-align:center;font-variant-numeric:tabular-nums}
-.sh-periods>span{padding:5px 8px}
+/* Every cell fills its row so the rules under the header and beside T run
+   unbroken; the content is centered inside. */
+.sh-periods{align-items:stretch}
+.sh-periods>span{padding:5px 8px;display:flex;align-items:center;justify-content:center}
+.sh-periods>.sh-pt{justify-content:flex-start}
 .sh-periods .sh-h{color:var(--sm);font-size:13px;letter-spacing:.08em;
   text-transform:uppercase;border-bottom:1px solid var(--sline)}
 .sh-pt{display:flex;align-items:center;gap:8px;justify-content:flex-start;
@@ -822,8 +826,8 @@ h1.art-title{margin:10px 0 0;font:700 clamp(32px,5vw,52px)/1.05 var(--display);
 .lv-status{display:inline-flex;align-items:center;gap:8px;font:700 20px var(--display);
   text-transform:uppercase;letter-spacing:.1em;padding:4px 14px;border-radius:999px;
   background:var(--tile2)}
-.lv-status.live{background:var(--fill)}
-.lv-status.final{background:var(--fill)}
+.lv-status.live,.lv-status.final{background:var(--fill);color:var(--fillt)}
+.lv-status.live .lv-dot{background:var(--fillt)}
 .lv-status.int{background:var(--tile2);color:var(--sa)}
 .lv-dot{width:8px;height:8px;border-radius:50%;background:var(--st);animation:lvpulse 1.6s infinite}
 @keyframes lvpulse{50%{opacity:.25}}
@@ -838,11 +842,17 @@ table.ls th,table.ls td{padding:2px 7px;text-align:center;border:0;background:no
   color:inherit;white-space:nowrap}
 table.ls th{color:var(--sm);font-weight:600}
 table.ls td:first-child{text-align:left;color:var(--sm)}
-table.ls tr:nth-child(2) td{border-bottom:1px solid var(--sline)}
 .lv-tv,.lv-odds{font-size:12px;color:var(--sm);margin-top:4px}
 .lv-tv span,.lv-odds>span:first-child{font:700 11px var(--display);letter-spacing:.1em;
   text-transform:uppercase;color:var(--sa2);margin-right:6px}
 .lv-odds .odds.pos{color:var(--win)}.lv-odds .odds.neg{color:var(--accent)}
+.lv-odds{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;
+  column-gap:28px;row-gap:4px;font-size:13px}
+.lv-odds>span:first-child{margin-right:0}
+.lv-grp{display:inline-flex;align-items:baseline;gap:16px;white-space:nowrap}
+.lv-grp .mh-sep{font:600 11px var(--text);letter-spacing:.12em;color:var(--sm)}
+.lv-side b{font-weight:700;color:var(--st);margin-right:2px}
+@media (max-width:600px){.lv-odds>span:first-child{flex-basis:100%;text-align:center}}
 .lv-tracker{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);
   border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
 .lv-tracker h4{margin:0 0 6px;font:700 15px var(--display);letter-spacing:.1em;
@@ -889,9 +899,23 @@ ol.lv-feed li.lv-quiet{color:var(--muted)}
 .lv-none{color:var(--muted);font-size:14px}
 .lv-sum ol.lv-feed li{grid-template-columns:44px 22px 1fr}
 table.lv-cmp{max-width:520px}
+/* the live scoreboard: team · score · middle · score · team */
+.score-hero.lv5{grid-template-columns:minmax(min-content,1fr) auto minmax(0,auto) auto
+  minmax(min-content,1fr);column-gap:18px}
+.lv5 .lv-badge{white-space:nowrap}
+.lv-badge .nw{white-space:nowrap}
+.lv5 .sh-score{margin:0;justify-self:center;text-align:center;
+  font-variant-numeric:tabular-nums}
+.lv5 .sh-score.loss{color:var(--sdim)}
 @media (max-width:860px){
   .lv-board{grid-template-columns:1fr 1fr;gap:10px 12px;padding:16px}
   .lv-board .sh-mid{grid-column:1/-1;order:3}
+  .score-hero.lv5{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"at ht" "as hs" "mid mid"}
+  .lv5>:nth-child(1){grid-area:at}.lv5>:nth-child(2){grid-area:as}
+  .lv5>:nth-child(3){grid-area:mid}.lv5>:nth-child(4){grid-area:hs}
+  .lv5>:nth-child(5){grid-area:ht}
+  .lv5 .sh-team{min-width:0}.lv5 .lv-badge{white-space:normal}
   .lv-board .sh-team{gap:6px}
   .lv-board .sh-score{font-size:56px}
   .lv-board .mh-city{font-size:18px}
