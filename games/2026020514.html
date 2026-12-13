@@ -2658,7 +2658,60 @@ function oddsLine(p){
     '</div>';
 }
 
+// A final: the same banner as last night's recaps (Final/OT, the arena, each
+// team's record with tonight's result, shots, goals by period).
+function finalBoard(p, g, rail){
+  var aw = g.awayTeam || {}, hm = g.homeTeam || {};
+  var as = aw.score || 0, hs = hm.score || 0, win = as > hs ? p.away : p.home;
+  var end = (g.gameOutcome && g.gameOutcome.lastPeriodType) || 'REG';
+  function rec(team){
+    var r = (p.records || {})[team];
+    if(!r) return '';
+    var w = r[0], l = r[1], otl = r[2];
+    if(team === win) w++; else if(end === 'REG') l++; else otl++;
+    return "<span class='sh-rec'>" + w + '-' + l + '-' + otl + ' · ' + (2 * w + otl) +
+      ' pts</span>';
+  }
+  function side(team, t, where){
+    var href = "href='#team-" + esc(team) + "'";
+    return "<div class='sh-team " + where + ' ' + (team === win ? 'win' : 'loss') + "'>" +
+      "<a class='tm-link' " + href + '>' + logo(team, 72).replace("class='tl'", "class='tl big'") +
+      "</a><div class='sh-name'><a class='tm-link mh-city' " + href + '>' +
+      esc(p.names[team]) + "</a><span class='mh-abbr'>" + esc(team) + '</span>' + rec(team) +
+      "<span class='sh-shots'>" + (t.sog == null ? 0 : t.sog) + ' shots</span></div></div>';
+  }
+  function score(team, n){
+    return "<span class='sh-score " + (team === win ? 'win' : 'loss') + "'>" + n + '</span>';
+  }
+  return "<div class='score-hero sh5'>" + side(p.away, aw, 'away') + score(p.away, as) +
+    "<div class='sh-mid'><span class='sh-final'>" + esc(status(g).text) + '</span>' +
+    (p.venue ? "<span class='mh-venue'>" + esc(p.venue) + '</span>' : '') + '</div>' +
+    score(p.home, hs) + side(p.home, hm, 'home') + periodsBox(rail, p, as, hs) + '</div>';
+}
+
+// Goals by period like the recap's box: 1st, 2nd, 3rd, OT, SO (the winner's
+// one goal), T. Not a <table>: site.js makes every table sortable.
+function periodsBox(rail, p, as, hs){
+  if(!rail || !rail.linescore || !rail.linescore.byPeriod) return '';
+  var per = rail.linescore.byPeriod;
+  var head = per.map(function(x){
+    return "<span class='sh-h'>" + esc(periodName(x.periodDescriptor).replace('Shootout', 'SO')) +
+      '</span>'; }).join('');
+  function row(team, key, total, won){
+    return "<span class='sh-pt'>" + logo(team, 22) + esc(team) + '</span>' +
+      per.map(function(x){
+        var n = x.periodDescriptor.periodType === 'SO' ? (won ? 1 : 0) : x[key];
+        return '<span>' + n + '</span>';
+      }).join('') + "<span class='sh-t'>" + total + '</span>';
+  }
+  return "<div class='sh-periods' style='--n:" + per.length + "' role='group' " +
+    "aria-label='Goals by period'><span class='sh-h'></span>" + head +
+    "<span class='sh-h sh-t'>T</span>" + row(p.away, 'away', as, as > hs) +
+    row(p.home, 'home', hs, hs > as) + '</div>';
+}
+
 function scoreboard(p, g, pbp, rail){
+  if(DONE[g.gameState]) return finalBoard(p, g, rail) + tracker(p, g);
   var st = status(g), b = badges(pbp, p);
   var aw = g.awayTeam || {}, hm = g.homeTeam || {};
   var done = DONE[g.gameState];
@@ -3096,7 +3149,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </div></header>
 <main class="wrap game-page"><p class="art-back"><a href="../editions/2026-12-12.html#game-2026020514">&larr;
 The Saturday edition: every game, standings, news and Puckline's picks</a></p>
-<section class="tab active" id="game-2026020514"><div class='live' data-live='{&quot;id&quot;:2026020514,&quot;start&quot;:&quot;2026-12-12T18:00:00+00:00&quot;,&quot;away&quot;:&quot;NJD&quot;,&quot;home&quot;:&quot;BOS&quot;,&quot;names&quot;:{&quot;NJD&quot;:&quot;New Jersey Devils&quot;,&quot;BOS&quot;:&quot;Boston Bruins&quot;},&quot;odds&quot;:[],&quot;picks&quot;:[]}'><div class='live-head' hidden></div><div class='live-btns' role='tablist' hidden><button class='live-btn on' data-pane='preview'>Preview</button><button class='live-btn' data-pane='pbp'>Play-by-play</button><button class='live-btn' data-pane='stats'>In-game stats</button></div><div class='live-pane' data-pane='preview'><h2 class="sr-only">NJD @ BOS · 1:00 PM ET</h2>
+<section class="tab active" id="game-2026020514"><div class='live' data-live='{&quot;id&quot;:2026020514,&quot;start&quot;:&quot;2026-12-12T18:00:00+00:00&quot;,&quot;away&quot;:&quot;NJD&quot;,&quot;home&quot;:&quot;BOS&quot;,&quot;names&quot;:{&quot;NJD&quot;:&quot;New Jersey Devils&quot;,&quot;BOS&quot;:&quot;Boston Bruins&quot;},&quot;venue&quot;:&quot;TD Garden&quot;,&quot;records&quot;:{&quot;NJD&quot;:[24,8,0],&quot;BOS&quot;:[18,11,1]},&quot;odds&quot;:[],&quot;picks&quot;:[]}'><div class='live-head' hidden></div><div class='live-btns' role='tablist' hidden><button class='live-btn on' data-pane='preview'>Preview</button><button class='live-btn' data-pane='pbp'>Play-by-play</button><button class='live-btn' data-pane='stats'>In-game stats</button></div><div class='live-pane' data-pane='preview'><h2 class="sr-only">NJD @ BOS · 1:00 PM ET</h2>
 
 <div class='matchup-hero'><div class='mh-team away'><a class='tm-link' href='#team-NJD'><picture class='tl big'><source data-dark media='not all' srcset='https://assets.nhle.com/logos/nhl/svg/NJD_dark.svg'><img src='https://assets.nhle.com/logos/nhl/svg/NJD_light.svg' alt='NJD' width='84' height='84'></picture></a><div class='mh-name'><a class='tm-link mh-city' href='#team-NJD'>New Jersey Devils</a><span class='mh-abbr'>NJD</span><span class='mh-rec'>24-8-0 · 48 PTS</span></div></div><div class='mh-mid'><span class='mh-at'>@</span><span class='mh-time'>1:00 PM ET</span><span class='mh-venue'>Sat Dec 12 · TD Garden</span></div><div class='mh-team home'><a class='tm-link' href='#team-BOS'><picture class='tl big'><source data-dark media='not all' srcset='https://assets.nhle.com/logos/nhl/svg/BOS_dark.svg'><img src='https://assets.nhle.com/logos/nhl/svg/BOS_light.svg' alt='BOS' width='84' height='84'></picture></a><div class='mh-name'><a class='tm-link mh-city' href='#team-BOS'>Boston Bruins</a><span class='mh-abbr'>BOS</span><span class='mh-rec'>18-11-1 · 37 PTS</span></div></div></div>
 
