@@ -901,9 +901,23 @@ ol.lv-feed li.lv-quiet{color:var(--muted)}
 .lv-none{color:var(--muted);font-size:14px}
 .lv-sum ol.lv-feed li{grid-template-columns:44px 22px 1fr}
 table.lv-cmp{max-width:520px}
+/* the live scoreboard: team · score · middle · score · team */
+.score-hero.lv5{grid-template-columns:minmax(min-content,1fr) auto minmax(0,auto) auto
+  minmax(min-content,1fr);column-gap:18px}
+.lv5 .lv-badge{white-space:nowrap}
+.lv-badge .nw{white-space:nowrap}
+.lv5 .sh-score{margin:0;justify-self:center;text-align:center;
+  font-variant-numeric:tabular-nums}
+.lv5 .sh-score.loss{color:var(--sdim)}
 @media (max-width:860px){
   .lv-board{grid-template-columns:1fr 1fr;gap:10px 12px;padding:16px}
   .lv-board .sh-mid{grid-column:1/-1;order:3}
+  .score-hero.lv5{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"at ht" "as hs" "mid mid"}
+  .lv5>:nth-child(1){grid-area:at}.lv5>:nth-child(2){grid-area:as}
+  .lv5>:nth-child(3){grid-area:mid}.lv5>:nth-child(4){grid-area:hs}
+  .lv5>:nth-child(5){grid-area:ht}
+  .lv5 .sh-team{min-width:0}.lv5 .lv-badge{white-space:normal}
   .lv-board .sh-team{gap:6px}
   .lv-board .sh-score{font-size:56px}
   .lv-board .mh-city{font-size:18px}

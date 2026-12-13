@@ -903,9 +903,23 @@ ol.lv-feed li.lv-quiet{color:var(--muted)}
 .lv-none{color:var(--muted);font-size:14px}
 .lv-sum ol.lv-feed li{grid-template-columns:44px 22px 1fr}
 table.lv-cmp{max-width:520px}
+/* the live scoreboard: team · score · middle · score · team */
+.score-hero.lv5{grid-template-columns:minmax(min-content,1fr) auto minmax(0,auto) auto
+  minmax(min-content,1fr);column-gap:18px}
+.lv5 .lv-badge{white-space:nowrap}
+.lv-badge .nw{white-space:nowrap}
+.lv5 .sh-score{margin:0;justify-self:center;text-align:center;
+  font-variant-numeric:tabular-nums}
+.lv5 .sh-score.loss{color:var(--sdim)}
 @media (max-width:860px){
   .lv-board{grid-template-columns:1fr 1fr;gap:10px 12px;padding:16px}
   .lv-board .sh-mid{grid-column:1/-1;order:3}
+  .score-hero.lv5{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"at ht" "as hs" "mid mid"}
+  .lv5>:nth-child(1){grid-area:at}.lv5>:nth-child(2){grid-area:as}
+  .lv5>:nth-child(3){grid-area:mid}.lv5>:nth-child(4){grid-area:hs}
+  .lv5>:nth-child(5){grid-area:ht}
+  .lv5 .sh-team{min-width:0}.lv5 .lv-badge{white-space:normal}
   .lv-board .sh-team{gap:6px}
   .lv-board .sh-score{font-size:56px}
   .lv-board .mh-city{font-size:18px}
@@ -2651,20 +2665,29 @@ function scoreboard(p, g, pbp, rail){
   function side(team, t, where, opp){
     var cls = done ? (t.score > opp.score ? 'win' : 'loss') : '';
     var marks = (b[team] || []).map(function(x){
-      return "<span class='lv-badge'>" + esc(x) + '</span>'; }).join('');
+      // Keep "5-on-4" together when a narrow screen wraps the badge.
+      return "<span class='lv-badge'>" +
+        esc(x).replace(/(\d-on-\d)/, "<span class='nw'>$1</span>") + '</span>'; }).join('');
     var href = "href='#team-" + esc(team) + "'";
     return "<div class='sh-team " + where + ' ' + cls + "'><a class='tm-link' " + href +
       '>' + logo(team, 72).replace("class='tl'", "class='tl big'") + '</a>' +
       "<div class='sh-name'><a class='tm-link mh-city' " + href + '>' +
       esc(p.names[team]) + "</a><span class='sh-shots'>" + (t.sog == null ? 0 : t.sog) +
       ' shots</span>' + (marks ? "<span class='lv-badges'>" + marks + '</span>' : '') +
-      "</div><span class='sh-score'>" + (t.score == null ? 0 : t.score) + '</span></div>';
+      '</div></div>';
   }
-  return "<div class='score-hero lv-board'>" + side(p.away, aw, 'away', hm) +
-    "<div class='sh-mid'><span class='lv-status " + st.cls + "'>" +
+  function score(t, opp){
+    var cls = done ? (t.score > opp.score ? 'win' : 'loss') : '';
+    return "<span class='sh-score " + cls + "'>" + (t.score == null ? 0 : t.score) +
+      '</span>';
+  }
+  // Five columns, like the recap banner: team · score · middle · score · team,
+  // so a long name never runs into its score.
+  return "<div class='score-hero lv-board lv5'>" + side(p.away, aw, 'away', hm) +
+    score(aw, hm) + "<div class='sh-mid'><span class='lv-status " + st.cls + "'>" +
     (st.cls === 'live' ? "<i class='lv-dot'></i>" : '') + esc(st.text) + '</span>' +
     linescore(rail, p) + tv((pbp && pbp.tvBroadcasts) || g.tvBroadcasts, p) + oddsLine(p) +
-    '</div>' + side(p.home, hm, 'home', aw) + '</div>' + tracker(p, g);
+    '</div>' + score(hm, aw) + side(p.home, hm, 'home', aw) + '</div>' + tracker(p, g);
 }
 
 // ---- Puckline's picks on this game, live --------------------------------
