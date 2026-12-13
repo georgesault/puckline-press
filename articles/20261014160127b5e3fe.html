@@ -309,7 +309,11 @@ td .tl img{width:28px;height:28px;display:block}
   align-items:center;margin-top:4px;padding:8px 14px;border-radius:12px;
   background:var(--tile2);border:1px solid var(--sline);
   font:600 15px var(--display);text-align:center;font-variant-numeric:tabular-nums}
-.sh-periods>span{padding:5px 8px}
+/* Every cell fills its row so the rules under the header and beside T run
+   unbroken; the content is centered inside. */
+.sh-periods{align-items:stretch}
+.sh-periods>span{padding:5px 8px;display:flex;align-items:center;justify-content:center}
+.sh-periods>.sh-pt{justify-content:flex-start}
 .sh-periods .sh-h{color:var(--sm);font-size:13px;letter-spacing:.08em;
   text-transform:uppercase;border-bottom:1px solid var(--sline)}
 .sh-pt{display:flex;align-items:center;gap:8px;justify-content:flex-start;
